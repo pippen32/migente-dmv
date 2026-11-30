@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f6f4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Hoja de Precios — Diseño Web</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f6f4;
+      --surface: #ffffff;
+      --surface-2: #ece9e5;
+      --ink: #2d2d2d;
+      --muted: #5e5a56;
+      --line: #d2ccc6;
+      --accent: #ff5a00;
+      --accent-strong: #e84e00;
+      --accent-ink: #ffffff;
+      --hot: #ff5a00;
+      --hot-soft: #ffe0cf;
+      --charcoal: #2d2d2d;
+      --on-charcoal: #ffffff;
+      --white: #ffffff;
+      --shadow: 0 16px 44px rgba(45, 45, 45, .14);
+      --radius-s: 10px;
+      --radius-m: 18px;
+      --radius-l: 30px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171717;
+        --surface: #232323;
+        --surface-2: #303030;
+        --ink: #ffffff;
+        --muted: #c7c1bc;
+        --line: #4a4744;
+        --accent: #ff640a;
+        --accent-strong: #ff7a28;
+        --accent-ink: #ffffff;
+        --hot: #ff640a;
+        --hot-soft: #442316;
+        --charcoal: #0e0e0e;
+        --on-charcoal: #ffffff;
+        --white: #ffffff;
+        --shadow: 0 18px 55px rgba(0, 0, 0, .4);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    button, a { font: inherit; }
+    a { color: inherit; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(52px, 8vw, 104px) 0 64px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border: 70px solid color-mix(in srgb, var(--accent) 16%, transparent);
+      border-radius: 50%;
+      right: -170px;
+      top: -165px;
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(290px, .8fr);
+      gap: clamp(40px, 8vw, 90px);
+      align-items: center;
+    }
+    .brand-logo {
+      display: block;
+      width: clamp(210px, 30vw, 330px);
+      height: auto;
+      margin: 0 0 28px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--white);
+      box-shadow: 0 8px 22px rgba(45, 45, 45, .09);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .eyebrow::before { content: ""; width: 32px; height: 3px; background: currentColor; }
+    h1, h2, h3 { margin-top: 0; line-height: 1.05; }
+    h1 {
+      max-width: 820px;
+      margin-bottom: 22px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: clamp(42px, 7vw, 78px);
+      letter-spacing: -0.045em;
+    }
+    h1 .mark { color: var(--hot); }
+    .lead { max-width: 650px; margin: 0 0 30px; font-size: clamp(18px, 2.2vw, 22px); color: var(--muted); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 20px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+    .btn-secondary { background: transparent; }
+    .mini-note { display: block; margin-top: 15px; color: var(--muted); font-size: 14px; }
+    .browser-card {
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-l);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      transform: rotate(2deg);
+    }
+    .browser-bar { display: flex; gap: 7px; align-items: center; padding: 1px 2px 14px; border-bottom: 1px solid var(--line); }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+    .dot:first-child { background: var(--accent); }
+    .dot:nth-child(2) { background: var(--charcoal); }
+    .dot:nth-child(3) { background: var(--line); }
+    .mock-body { padding: 24px 12px 10px; }
+    .mock-kicker { width: 42%; height: 8px; border-radius: 5px; background: var(--accent); margin-bottom: 14px; }
+    .mock-title { width: 94%; height: 28px; border-radius: 6px; background: var(--ink); margin-bottom: 9px; }
+    .mock-title.short { width: 72%; }
+    .mock-copy { width: 84%; height: 8px; border-radius: 5px; background: var(--line); margin: 18px 0 7px; }
+    .mock-copy.short { width: 63%; margin-top: 0; }
+    .mock-btn { width: 118px; height: 34px; border-radius: 18px; background: var(--hot); margin-top: 24px; }
+    .mock-footer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 28px; }
+    .mock-footer span { height: 52px; border-radius: 8px; background: var(--surface-2); }
+    .stamp {
+      position: absolute;
+      right: -22px;
+      bottom: -24px;
+      display: grid;
+      place-items: center;
+      width: 104px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--white);
+      font-weight: 900;
+      line-height: 1.1;
+      text-align: center;
+      transform: rotate(-10deg);
+      border: 3px solid var(--charcoal);
+    }
+    section { padding: clamp(62px, 8vw, 100px) 0; }
+    .section-head { max-width: 760px; margin-bottom: 40px; }
+    .section-head h2 { margin-bottom: 14px; font-size: clamp(32px, 5vw, 52px); letter-spacing: -0.04em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 18px; }
+    .design-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .design-sample {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-m);
+    }
+    .sample-stage { min-height: 448px; padding: 14px; }
+    .sample-browser {
+      overflow: hidden;
+      min-height: 420px;
+      background: #fff;
+      border-radius: 9px;
+      box-shadow: 0 14px 28px rgba(0,0,0,.18);
+    }
+    .sample-top {
+      min-height: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: .08em;
+    }
+    .sample-nav { opacity: .68; white-space: nowrap; }
+    .sample-button { display: inline-block; padding: 8px 12px; border-radius: 999px; font-size: 8px; font-weight: 900; }
+    .demo-photo { min-width: 0; overflow: hidden; }
+    .demo-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .demo-copy strong { display: block; font-size: 24px; line-height: 1; letter-spacing: -.045em; }
+    .demo-copy p { margin: 9px 0 15px; font-size: 9px; line-height: 1.42; }
+    .demo-strip { display: grid; gap: 8px; padding: 12px 14px; }
+    .demo-strip span { display: block; }
+
+    .sample-food { background: #f4511e; }
+    .sample-food .sample-browser { color: #231a16; background: #fffaf5; }
+    .sample-food .demo-hero { position: relative; height: 220px; }
+    .sample-food .demo-photo { position: absolute; inset: 0; }
+    .sample-food .demo-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(25,14,7,.88), rgba(25,14,7,.15)); }
+    .sample-food .demo-copy { position: relative; z-index: 1; width: 64%; padding: 36px 16px 16px; color: white; }
+    .sample-food .sample-button { color: #231a16; background: #ffd166; }
+    .food-menu { grid-template-columns: repeat(3, 1fr); background: #fffaf5; }
+    .food-menu div { padding: 9px; background: #fff; border: 1px solid #eadbd0; border-radius: 6px; }
+    .food-menu b { display: block; font-size: 8px; }
+    .food-menu small { display: block; margin-top: 4px; color: #e44a18; font-size: 7px; font-weight: 800; }
+    .demo-proof { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 9px 14px 12px; color: #6b5b52; font-size: 7px; }
+    .demo-stars { color: #e44a18; letter-spacing: .08em; }
+
+    .sample-beauty { background: #27241f; }
+    .sample-beauty .sample-browser { color: #f8f4eb; background: #171715; }
+    .sample-beauty .sample-top { border-bottom: 1px solid #3b3833; }
+    .sample-beauty .demo-hero { display: grid; grid-template-columns: .92fr 1.08fr; height: 220px; }
+    .sample-beauty .demo-copy { padding: 30px 13px 16px; align-self: center; }
+    .sample-beauty .demo-copy strong { font-family: Georgia, serif; font-size: 25px; font-weight: 500; }
+    .sample-beauty .demo-copy p { color: #c9c0b1; }
+    .sample-beauty .sample-button { color: #171715; background: #e7d2b4; }
+    .beauty-services { grid-template-columns: repeat(3, 1fr); border-top: 1px solid #3b3833; }
+    .beauty-services div { padding: 10px 5px; text-align: center; border-right: 1px solid #3b3833; }
+    .beauty-services div:last-child { border-right: 0; }
+    .beauty-services b { font-family: Georgia, serif; font-size: 9px; font-weight: 500; }
+    .beauty-services small { display: block; margin-top: 3px; color: #a99f91; font-size: 7px; }
+    .beauty-gallery { display: grid; grid-template-columns: 1.2fr .8fr; gap: 6px; height: 70px; padding: 0 14px 13px; }
+    .beauty-gallery img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.72); }
+
+    .sample-service { background: #dfe9e1; }
+    .sample-service .sample-browser { color: #173228; background: #f8fbf7; }
+    .sample-service .sample-top { color: #173228; background: #f8fbf7; }
+    .sample-service .demo-hero { display: grid; grid-template-columns: 1.05fr .95fr; min-height: 212px; background: #eaf2eb; }
+    .sample-service .demo-copy { padding: 31px 13px 18px; }
+    .sample-service .demo-copy strong { font-size: 23px; }
+    .sample-service .demo-copy p { color: #496158; }
+    .sample-service .sample-button { color: #fff; background: #147a53; }
+    .service-points { grid-template-columns: repeat(3, 1fr); padding-top: 14px; padding-bottom: 10px; }
+    .service-points div { padding: 8px 6px; border-left: 2px solid #147a53; }
+    .service-points b { display: block; color: #147a53; font-size: 12px; }
+    .service-points small { display: block; margin-top: 2px; color: #567066; font-size: 7px; }
+    .service-list { display: flex; justify-content: space-between; gap: 5px; padding: 9px 14px 13px; border-top: 1px solid #d7e3d9; color: #294a3d; font-size: 7px; font-weight: 800; }
+
+    .sample-meta { padding: 20px; }
+    .sample-meta h3 { margin-bottom: 6px; font-size: 21px; }
+    .sample-meta p { margin: 0; color: var(--muted); font-size: 14px; }
+    .photo-credit { margin: 16px 0 0; color: var(--muted); font-size: 12px; }
+    .photo-credit a { text-underline-offset: 3px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+    .plan {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 30px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-m);
+    }
+    .plan.featured { background: var(--charcoal); color: var(--on-charcoal); border-color: var(--charcoal); box-shadow: var(--shadow); }
+    .plan-label { margin: 0 0 24px; color: var(--accent); font-weight: 800; }
+    .featured .plan-label { color: var(--accent); }
+    .plan h3 { margin-bottom: 8px; font-size: 28px; }
+    .price { margin: 4px 0 0; font-size: 54px; line-height: 1; font-weight: 900; letter-spacing: -0.05em; }
+    .price small { font-size: 15px; letter-spacing: 0; font-weight: 600; }
+    .plan-desc { min-height: 52px; margin: 18px 0 22px; color: var(--muted); }
+    .featured .plan-desc, .featured .includes li { color: rgba(255, 255, 255, .78); }
+    .includes { list-style: none; padding: 0; margin: 0 0 28px; }
+    .includes li { position: relative; padding: 9px 0 9px 28px; border-bottom: 1px solid var(--line); color: var(--muted); }
+    .featured .includes li { border-color: rgba(255, 255, 255, .18); }
+    .includes li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 900; }
+    .featured .includes li::before { color: var(--accent); }
+    .plan .btn { margin-top: auto; }
+    .featured .btn { color: var(--white); background: var(--accent); border-color: var(--accent); }
+    .ribbon {
+      position: absolute;
+      top: 20px;
+      right: -7px;
+      padding: 6px 13px;
+      background: var(--hot);
+      color: white;
+      font-size: 12px;
+      font-weight: 900;
+      transform: rotate(3deg);
+    }
+    .fine-print { margin: 22px 0 0; color: var(--muted); font-size: 14px; }
+    .hosting-note {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: start;
+      margin-top: 24px;
+      padding: 22px;
+      background: var(--surface-2);
+      border-radius: var(--radius-m);
+    }
+    .hosting-badge { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--accent-ink); background: var(--accent); font-weight: 900; }
+    .hosting-note strong { display: block; margin-bottom: 4px; font-size: 18px; }
+    .hosting-note p { margin: 0; color: var(--muted); }
+    .value-strip { padding: 0 0 clamp(62px, 8vw, 100px); }
+    .value-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+      padding: clamp(28px, 5vw, 52px);
+      background: var(--hot-soft);
+      border-radius: var(--radius-l);
+    }
+    .value-box h2 { margin: 0; font-size: clamp(30px, 5vw, 50px); letter-spacing: -0.04em; }
+    .value-list { display: grid; gap: 14px; }
+    .value-item { display: flex; gap: 15px; align-items: flex-start; }
+    .num { flex: 0 0 auto; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: white; background: var(--hot); font-weight: 900; }
+    .value-item strong { display: block; margin-bottom: 2px; }
+    .value-item p { margin: 0; color: var(--muted); }
+    .extras { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .extra-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .extra { background: var(--bg); padding: 24px; }
+    .extra strong { display: block; margin-bottom: 7px; font-size: 18px; }
+    .extra .extra-price { color: var(--hot); font-size: 24px; font-weight: 900; }
+    .extra p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+    .calculator { background: var(--surface); }
+    .quote-box { display: grid; grid-template-columns: 1fr .9fr; gap: 30px; align-items: start; }
+    .choice-panel { border: 1px solid var(--line); border-radius: var(--radius-m); padding: 26px; }
+    .choice-panel h3 { font-size: 21px; margin-bottom: 15px; }
+    .segmented { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 26px; }
+    .choice {
+      min-height: 48px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-s);
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .choice[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .addons { display: grid; gap: 10px; }
+    .addon {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 16px;
+      text-align: left;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-s);
+      cursor: pointer;
+    }
+    .addon[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+    .addon b { color: var(--hot); white-space: nowrap; }
+    .quote-result {
+      position: sticky;
+      top: 20px;
+      padding: 32px;
+      color: var(--accent-ink);
+      background: var(--accent);
+      border-radius: var(--radius-l);
+    }
+    .quote-result p { margin: 0; opacity: .82; }
+    .quote-total { display: block; margin: 10px 0 22px; font-size: clamp(48px, 7vw, 72px); line-height: 1; font-weight: 900; letter-spacing: -0.06em; }
+    .quote-summary { min-height: 82px; margin-bottom: 24px; }
+    .quote-result .btn { width: 100%; color: var(--accent-ink); background: transparent; border-color: currentColor; }
+    .copy-status { min-height: 21px; margin-top: 10px !important; font-size: 14px; text-align: center; }
+    .terms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .term { padding-top: 18px; border-top: 4px solid var(--accent); }
+    .term h3 { margin-bottom: 8px; font-size: 20px; }
+    .term p { margin: 0; color: var(--muted); }
+    .close {
+      padding: 70px 0 calc(80px + env(safe-area-inset-bottom));
+      color: var(--accent-ink);
+      background: var(--accent);
+      text-align: center;
+    }
+    .close h2 { max-width: 760px; margin: 0 auto 16px; font-size: clamp(34px, 6vw, 64px); letter-spacing: -0.05em; }
+    .close p { max-width: 640px; margin: 0 auto 28px; font-size: 18px; opacity: .82; }
+    .close .btn { background: var(--white); color: var(--charcoal); border-color: var(--white); }
+    .contact-line { margin-top: 16px !important; font-size: 14px !important; }
+    .payment-path {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      gap: 24px;
+      align-items: center;
+      margin-top: 34px;
+      padding: 26px;
+      color: var(--on-charcoal);
+      background: var(--charcoal);
+      border-radius: var(--radius-m);
+    }
+    .payment-path h3 { margin: 0; font-size: clamp(24px, 3vw, 34px); }
+    .payment-path p { margin: 8px 0 0; color: rgba(255, 255, 255, .75); }
+    .payment-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .payment-step { padding: 14px; border-top: 3px solid var(--accent); }
+    .payment-step b { display: block; margin-bottom: 4px; color: var(--white); }
+    .payment-step span { display: block; color: rgba(255, 255, 255, .7); font-size: 13px; line-height: 1.4; }
+    .chat-launcher {
+      position: fixed;
+      z-index: 20;
+      right: 20px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      min-height: 52px;
+      padding: 0 20px;
+      color: var(--white);
+      background: var(--charcoal);
+      border: 2px solid var(--accent);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .chat-panel {
+      position: fixed;
+      z-index: 21;
+      right: 20px;
+      bottom: calc(84px + env(safe-area-inset-bottom));
+      display: none;
+      width: min(380px, calc(100vw - 32px));
+      max-height: min(620px, calc(100vh - 120px));
+      overflow: hidden;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-m);
+      box-shadow: var(--shadow);
+    }
+    .chat-panel.is-open { display: flex; flex-direction: column; }
+    .chat-head { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 18px; color: var(--on-charcoal); background: var(--charcoal); }
+    .chat-head strong { display: block; font-size: 18px; }
+    .chat-head span { display: block; margin-top: 2px; color: rgba(255,255,255,.72); font-size: 12px; }
+    .chat-close { width: 38px; height: 38px; flex: 0 0 auto; color: var(--white); background: transparent; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; cursor: pointer; }
+    .chat-log { display: flex; flex-direction: column; gap: 10px; min-height: 190px; padding: 16px; overflow-y: auto; }
+    .chat-message { max-width: 88%; margin: 0; padding: 11px 13px; border-radius: 14px; font-size: 14px; line-height: 1.45; }
+    .chat-message.bot { align-self: flex-start; background: var(--surface-2); border-bottom-left-radius: 4px; }
+    .chat-message.user { align-self: flex-end; color: var(--accent-ink); background: var(--accent); border-bottom-right-radius: 4px; }
+    .chat-fallback { align-self: stretch; display: grid; gap: 10px; padding: 12px; background: var(--surface-2); border-radius: 14px 14px 14px 4px; }
+    .chat-fallback p { margin: 0; font-size: 14px; line-height: 1.45; }
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 9px 13px;
+      color: #ffffff;
+      background: #167a3f;
+      border-radius: var(--radius-s);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 900;
+      text-align: center;
+    }
+    .whatsapp-btn:hover { background: #116433; }
+    .chat-quick { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 16px 13px; }
+    .chat-quick button { padding: 8px 11px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .chat-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 13px; border-top: 1px solid var(--line); }
+    .chat-form input { min-width: 0; min-height: 44px; padding: 0 13px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-s); }
+    .chat-form button { min-height: 44px; padding: 0 15px; color: var(--accent-ink); background: var(--accent); border: 0; border-radius: var(--radius-s); font-weight: 900; cursor: pointer; }
+    .chat-help { padding: 0 16px 14px; margin: 0; color: var(--muted); font-size: 12px; }
+    .chat-help a { color: var(--accent); font-weight: 800; text-underline-offset: 3px; }
+    @media (max-width: 860px) {
+      .hero-grid, .quote-box, .value-box, .payment-path { grid-template-columns: 1fr; }
+      .browser-card { width: min(480px, 92%); margin: 12px auto 0; }
+      .design-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .plan-desc { min-height: 0; }
+      .plan.featured { order: -1; }
+      .extra-grid { grid-template-columns: 1fr 1fr; }
+      .quote-result { position: static; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 24px, 1160px); }
+      .hero { padding-top: 42px; }
+      h1 { font-size: clamp(38px, 13vw, 58px); }
+      .hero::after { width: 300px; height: 300px; border-width: 50px; }
+      .hero-actions .btn { width: 100%; }
+      .stamp { width: 88px; right: -14px; font-size: 13px; }
+      .plan { padding: 24px; }
+      .extra-grid { grid-template-columns: 1fr; }
+      .segmented { grid-template-columns: 1fr; }
+      .terms-grid { grid-template-columns: 1fr; }
+      .choice-panel, .quote-result { padding: 22px; }
+      .hosting-note { grid-template-columns: 1fr; }
+      .payment-steps { grid-template-columns: 1fr; }
+      .chat-launcher { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); }
+      .chat-panel { right: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); width: calc(100vw - 24px); max-height: calc(100vh - 100px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <img class="brand-logo" src="assets/tupaginaya-logo.webp" alt="TuPáginaYa" />
+          <p class="eyebrow">Páginas web para negocios locales</p>
+          <h1>Una web profesional. <span class="mark">Sin rentas eternas.</span></h1>
+          <p class="lead">Diseño claro, rápido y listo para publicar desde $99. Paga una vez, recibe tus archivos y conserva el control.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#paquetes">Ver paquetes</a>
+            <a class="btn btn-secondary" href="#cotizar">Armar cotización</a>
+          </div>
+          <small class="mini-note">El dominio y el hosting se pagan directamente al proveedor elegido por el cliente.</small>
+        </div>
+        <div class="browser-card" aria-label="Vista ilustrativa de una página web profesional">
+          <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="mock-body" aria-hidden="true">
+            <div class="mock-kicker"></div>
+            <div class="mock-title"></div>
+            <div class="mock-title short"></div>
+            <div class="mock-copy"></div>
+            <div class="mock-copy short"></div>
+            <div class="mock-btn"></div>
+            <div class="mock-footer"><span></span><span></span><span></span></div>
+          </div>
+          <div class="stamp">LISTA<br>PARA<br>PUBLICAR</div>
+        </div>
+      </div>
+    </header>
+
+    <section id="disenos">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Un diseño para cada tipo de negocio.</h2>
+          <p>Estas muestras enseñan tres direcciones visuales posibles. Colores, textos y secciones se adaptan a la marca de cada cliente.</p>
+        </div>
+        <div class="design-grid">
+          <article class="design-sample">
+            <div class="sample-stage sample-food" aria-label="Muestra completa de una página para restaurante">
+              <div class="sample-browser">
+                <div class="sample-top"><span>CASA CANELA</span><span class="sample-nav">MENÚ · NOSOTROS · VISÍTANOS</span></div>
+                <div class="demo-hero">
+                  <div class="demo-photo"><img src="assets/sample-food.webp" alt="Tacos servidos con salsas frescas sobre una mesa colorida" /></div>
+                  <div class="demo-copy"><strong>Sabor de casa, servido con alegría.</strong><p>Recetas latinas, ingredientes frescos y pedidos listos para recoger.</p><span class="sample-button">ORDENAR AHORA</span></div>
+                </div>
+                <div class="demo-strip food-menu" aria-label="Vista de categorías del menú">
+                  <div><b>Favoritos</b><small>Desde $9</small></div>
+                  <div><b>Combos</b><small>Para compartir</small></div>
+                  <div><b>Bebidas</b><small>Hechas en casa</small></div>
+                </div>
+                <div class="demo-proof"><span><b class="demo-stars">★★★★★</b> 4.9 por clientes locales</span><span>Abierto hoy · 11–9</span></div>
+              </div>
+            </div>
+            <div class="sample-meta"><h3>Restaurantes y comida</h3><p>Foto principal, menú destacado, horarios, reseñas y botón para ordenar.</p></div>
+          </article>
+          <article class="design-sample">
+            <div class="sample-stage sample-beauty" aria-label="Muestra completa de una página para salón de belleza">
+              <div class="sample-browser">
+                <div class="sample-top"><span>LUNA ATELIER</span><span class="sample-nav">SERVICIOS · GALERÍA · CITAS</span></div>
+                <div class="demo-hero">
+                  <div class="demo-copy"><strong>Tu estilo, elevado.</strong><p>Cortes, color y cuidado personalizado en un espacio pensado para ti.</p><span class="sample-button">RESERVAR CITA</span></div>
+                  <div class="demo-photo"><img src="assets/sample-beauty.jpg" alt="Estilista aplicando color al cabello de una clienta en un salón" /></div>
+                </div>
+                <div class="demo-strip beauty-services" aria-label="Vista de servicios del salón">
+                  <div><b>Corte</b><small>Diseño personal</small></div>
+                  <div><b>Color</b><small>Tonos a medida</small></div>
+                  <div><b>Peinado</b><small>Para tu ocasión</small></div>
+                </div>
+                <div class="beauty-gallery" aria-label="Vista de galería"><img src="assets/sample-beauty.jpg" alt="" /><img src="assets/sample-beauty.jpg" alt="" /></div>
+              </div>
+            </div>
+            <div class="sample-meta"><h3>Belleza y bienestar</h3><p>Imagen editorial, servicios, galería de resultados y reserva de citas.</p></div>
+          </article>
+          <article class="design-sample">
+            <div class="sample-stage sample-service" aria-label="Muestra completa de una página para servicios profesionales">
+              <div class="sample-browser">
+                <div class="sample-top"><span>CLARO CONSULTING</span><span class="sample-nav">SERVICIOS · EQUIPO · CONTACTO</span></div>
+                <div class="demo-hero">
+                  <div class="demo-copy"><strong>Decisiones claras para hacer crecer tu negocio.</strong><p>Asesoría cercana, soluciones prácticas y atención en español.</p><span class="sample-button">AGENDA UNA CONSULTA</span></div>
+                  <div class="demo-photo"><img src="assets/sample-service.webp" alt="Profesionales reunidos en una oficina para revisar un proyecto" /></div>
+                </div>
+                <div class="demo-strip service-points" aria-label="Vista de indicadores del negocio">
+                  <div><b>10+</b><small>Años ayudando</small></div>
+                  <div><b>250</b><small>Clientes atendidos</small></div>
+                  <div><b>ES / EN</b><small>Servicio bilingüe</small></div>
+                </div>
+                <div class="service-list"><span>Consultoría</span><span>Documentos</span><span>Estrategia</span><span>Soporte</span></div>
+              </div>
+            </div>
+            <div class="sample-meta"><h3>Servicios profesionales</h3><p>Propuesta clara, foto de equipo, datos de confianza y contacto directo.</p></div>
+          </article>
+        </div>
+        <p class="photo-credit">Fotografías de muestra: <a href="https://www.pexels.com/photo/plate-of-tacos-and-two-dipping-sauces-on-a-checked-tablecloth-17429151/" target="_blank" rel="noreferrer">restaurante</a>, <a href="https://www.pexels.com/da-dk/sog/barberlivet/" target="_blank" rel="noreferrer">salón</a> y <a href="https://lapinamk.fi/op-tyollistaa-vastavalmistuneita-nuoria/" target="_blank" rel="noreferrer">servicios</a>.</p>
+      </div>
+    </section>
+
+    <section id="paquetes">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Precios fáciles de pagar y fáciles de vender.</h2>
+          <p>Tres opciones de lanzamiento para competir fuerte, conseguir clientes y todavía cobrar por el trabajo. Sin contratos mensuales obligatorios.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="plan">
+            <p class="plan-label">Entrada económica</p>
+            <h3>Página Express</h3>
+            <p class="price">$99 <small>pago único</small></p>
+            <p class="plan-desc">Una página breve y profesional para comenzar sin una inversión grande.</p>
+            <ul class="includes">
+              <li>1 página con hasta 3 secciones</li>
+              <li>Elección de estilo visual</li>
+              <li>Botón de llamada o WhatsApp</li>
+              <li>Diseño para celular y computadora</li>
+              <li>Entrega de todos los archivos</li>
+              <li>1 ronda de cambios</li>
+            </ul>
+            <a class="btn btn-secondary" href="#cotizar">Cotizar Express</a>
+          </article>
+
+          <article class="plan featured">
+            <span class="ribbon">MÁS VENDIDA</span>
+            <p class="plan-label">El punto ideal</p>
+            <h3>Negocio Pro</h3>
+            <p class="price">$199 <small>pago único</small></p>
+            <p class="plan-desc">Una web completa para explicar servicios y convertir visitas en contactos.</p>
+            <ul class="includes">
+              <li>1 página con hasta 6 secciones</li>
+              <li>Diseño visual personalizado</li>
+              <li>Galería y botón de WhatsApp</li>
+              <li>Formulario listo para configurar</li>
+              <li>SEO básico y mapa enlazado</li>
+              <li>2 rondas de cambios</li>
+              <li>Entrega de todos los archivos</li>
+            </ul>
+            <a class="btn" href="#cotizar">Cotizar Pro</a>
+          </article>
+
+          <article class="plan">
+            <p class="plan-label">Para crecer</p>
+            <h3>Sitio Completo</h3>
+            <p class="price">$349 <small>pago único</small></p>
+            <p class="plan-desc">Varias páginas para negocios con más servicios, contenido y ambición.</p>
+            <ul class="includes">
+              <li>Hasta 5 páginas internas</li>
+              <li>Diseño visual a medida</li>
+              <li>Galería, testimonios y preguntas frecuentes</li>
+              <li>Integración de video</li>
+              <li>SEO básico por página</li>
+              <li>3 rondas de cambios</li>
+              <li>30 días de soporte técnico</li>
+            </ul>
+            <a class="btn btn-secondary" href="#cotizar">Cotizar sitio completo</a>
+          </article>
+        </div>
+        <p class="fine-print">Precios de lanzamiento para contenido entregado por el cliente. Proyectos con tienda, reservas, pagos o funciones especiales se cotizan por separado.</p>
+      </div>
+    </section>
+
+    <div class="value-strip">
+      <div class="wrap value-box">
+        <h2>La ventaja que otros no explican.</h2>
+        <div class="value-list">
+          <div class="value-item"><span class="num">1</span><div><strong>El cliente es dueño de sus archivos</strong><p>Puede moverlos o cambiar de proveedor cuando quiera.</p></div></div>
+          <div class="value-item"><span class="num">2</span><div><strong>Sin mensualidad obligatoria</strong><p>El mantenimiento se solicita y se paga solo cuando hace falta.</p></div></div>
+          <div class="value-item"><span class="num">3</span><div><strong>Entrega preparada para publicar</strong><p>El cliente contrata su dominio y hosting; recibe los archivos organizados.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="extras">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Extras con precio claro.</h2>
+          <p>Para ampliar una página sin inflar el paquete inicial.</p>
+        </div>
+        <div class="extra-grid">
+          <div class="extra"><strong>Página adicional</strong><span class="extra-price">+$49</span><p>Una nueva página interna con contenido proporcionado.</p></div>
+          <div class="extra"><strong>Logo sencillo</strong><span class="extra-price">+$59</span><p>Concepto tipográfico básico y archivos para web.</p></div>
+          <div class="extra"><strong>Asistencia para publicar</strong><span class="extra-price">+$49</span><p>Subimos la web y conectamos el dominio en la cuenta del cliente.</p></div>
+          <div class="extra"><strong>Cambio futuro</strong><span class="extra-price">desde $25</span><p>Ajustes pequeños después de cerrar el proyecto.</p></div>
+        </div>
+        <div class="hosting-note">
+          <span class="hosting-badge">?</span>
+          <div><strong>¿Quién hace la configuración del hosting?</strong><p>Si el cliente agrega la asistencia de $49, nosotros hacemos la subida y la conexión técnica. El cliente abre la cuenta y paga directamente su dominio y hosting al proveedor; esos costos no están incluidos en los $49.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="calculator" id="cotizar">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Arma una cotización rápida.</h2>
+          <p>Selecciona un paquete y agrega solo lo necesario. El cálculo es estimado; las funciones especiales se revisan aparte.</p>
+        </div>
+        <div class="quote-box">
+          <div class="choice-panel">
+            <h3>1. Elige el paquete</h3>
+            <div class="segmented" role="group" aria-label="Paquete base">
+              <button class="choice" type="button" data-plan="Express" data-price="99" aria-pressed="false">Express · $99</button>
+              <button class="choice" type="button" data-plan="Negocio Pro" data-price="199" aria-pressed="true">Pro · $199</button>
+              <button class="choice" type="button" data-plan="Sitio Completo" data-price="349" aria-pressed="false">Completo · $349</button>
+            </div>
+            <h3>2. Agrega extras</h3>
+            <div class="addons" role="group" aria-label="Extras opcionales">
+              <button class="addon" type="button" data-name="Página adicional" data-price="49" aria-pressed="false"><span>Página adicional</span><b>+$49</b></button>
+              <button class="addon" type="button" data-name="Logo sencillo" data-price="59" aria-pressed="false"><span>Logo sencillo</span><b>+$59</b></button>
+              <button class="addon" type="button" data-name="Asistencia para publicar" data-price="49" aria-pressed="false"><span>Asistencia para publicar</span><b>+$49</b></button>
+            </div>
+          </div>
+          <aside class="quote-result" aria-live="polite">
+            <p>Estimado del proyecto</p>
+            <strong class="quote-total" id="quoteTotal">$199</strong>
+            <p class="quote-summary" id="quoteSummary">Paquete Negocio Pro. Sin extras.</p>
+            <button class="btn" id="copyQuote" type="button">Copiar cotización</button>
+            <p class="copy-status" id="copyStatus"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Condiciones simples. Cero sorpresas.</h2>
+        </div>
+        <div class="terms-grid">
+          <article class="term"><h3>50% para comenzar</h3><p>El saldo restante se paga cuando el diseño está aprobado y antes de entregar los archivos finales.</p></article>
+          <article class="term"><h3>Contenido del cliente</h3><p>Logo, textos, fotos, servicios y datos de contacto deben entregarse antes de iniciar el diseño.</p></article>
+          <article class="term"><h3>Cambios con límite</h3><p>Cada paquete incluye sus rondas indicadas. Cambios nuevos o de alcance se cotizan aparte.</p></article>
+        </div>
+        <div class="payment-path">
+          <div>
+            <h3>Pago directo a la cuenta.</h3>
+            <p>Envía el pago por Zelle al <strong>240-659-0154</strong>. Deja la nota completamente vacía: sin memo y sin concepto. Nunca pedimos claves bancarias.</p>
+          </div>
+          <div class="payment-steps" aria-label="Pasos para pagar">
+            <div class="payment-step"><b>1. Confirma</b><span>Elige paquete y recibe el total por escrito.</span></div>
+            <div class="payment-step"><b>2. Envía 50%</b><span>Paga por Zelle al 240-659-0154, sin memo ni concepto.</span></div>
+            <div class="payment-step"><b>3. Verificamos</b><span>El trabajo comienza al confirmar el depósito en cuenta.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="close">
+      <div class="wrap">
+        <h2>Tu negocio puede verse grande desde hoy.</h2>
+        <p>Cuéntanos qué vendes y te recomendamos el paquete correcto, sin presiones ni mensualidades escondidas.</p>
+        <a class="btn" href="#cotizar">Preparar mi cotización</a>
+        <p class="contact-line">Servicio disponible para negocios del DMV y más allá</p>
+      </div>
+    </footer>
+  </main>
+
+  <button class="chat-launcher" id="chatLauncher" type="button" aria-expanded="false" aria-controls="chatPanel">¿Preguntas?</button>
+  <aside class="chat-panel" id="chatPanel" aria-label="Asistente automático" aria-hidden="true">
+    <div class="chat-head">
+      <div><strong>Respuesta rápida</strong><span>Asistente automático de TuPáginaYa</span></div>
+      <button class="chat-close" id="chatClose" type="button" aria-label="Cerrar asistente">×</button>
+    </div>
+    <div class="chat-log" id="chatLog" aria-live="polite">
+      <p class="chat-message bot">Hola. Puedo responder preguntas sobre precios, pagos, tiempos, cambios y hosting. ¿Qué necesitas saber?</p>
+    </div>
+    <div class="chat-quick" aria-label="Preguntas frecuentes">
+      <button type="button" data-question="precios">Precios</button>
+      <button type="button" data-question="pago">Cómo pagar</button>
+      <button type="button" data-question="hosting">Dominio y hosting</button>
+      <button type="button" data-question="tiempo">Tiempo de entrega</button>
+      <button type="button" data-question="cambios">Cambios</button>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <label for="chatInput" class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Escribe tu pregunta</label>
+      <input id="chatInput" type="text" autocomplete="off" placeholder="Escribe tu pregunta…" />
+      <button type="submit">Enviar</button>
+    </form>
+    <p class="chat-help">Si no tengo una respuesta, podrás enviar tu pregunta directamente por WhatsApp.</p>
+  </aside>
+
+  <script>
+    (function () {
+      var planButtons = Array.prototype.slice.call(document.querySelectorAll('.choice'));
+      var addonButtons = Array.prototype.slice.call(document.querySelectorAll('.addon'));
+      var totalEl = document.getElementById('quoteTotal');
+      var summaryEl = document.getElementById('quoteSummary');
+      var copyBtn = document.getElementById('copyQuote');
+      var copyStatus = document.getElementById('copyStatus');
+      var activePlan = { name: 'Negocio Pro', price: 199 };
+
+      function selectedAddons() {
+        return addonButtons.filter(function (btn) { return btn.getAttribute('aria-pressed') === 'true'; });
+      }
+
+      function updateQuote() {
+        var addons = selectedAddons();
+        var total = activePlan.price + addons.reduce(function (sum, btn) {
+          return sum + Number(btn.getAttribute('data-price'));
+        }, 0);
+        var details = addons.length ? addons.map(function (btn) { return btn.getAttribute('data-name'); }).join(', ') : 'Sin extras';
+        totalEl.textContent = '$' + total;
+        summaryEl.textContent = 'Paquete ' + activePlan.name + '. ' + details + '.';
+        copyStatus.textContent = '';
+      }
+
+      planButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          planButtons.forEach(function (other) { other.setAttribute('aria-pressed', 'false'); });
+          btn.setAttribute('aria-pressed', 'true');
+          activePlan = { name: btn.getAttribute('data-plan'), price: Number(btn.getAttribute('data-price')) };
+          updateQuote();
+        });
+      });
+
+      addonButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+          updateQuote();
+        });
+      });
+
+      copyBtn.addEventListener('click', function () {
+        var text = 'Cotización estimada — ' + summaryEl.textContent + ' Total: ' + totalEl.textContent + '. Dominio y hosting no incluidos.';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            copyStatus.textContent = 'Cotización copiada.';
+          }).catch(function () {
+            copyStatus.textContent = 'No se pudo copiar automáticamente.';
+          });
+        } else {
+          copyStatus.textContent = 'La copia automática no está disponible.';
+        }
+      });
+
+      var chatLauncher = document.getElementById('chatLauncher');
+      var chatPanel = document.getElementById('chatPanel');
+      var chatClose = document.getElementById('chatClose');
+      var chatLog = document.getElementById('chatLog');
+      var chatForm = document.getElementById('chatForm');
+      var chatInput = document.getElementById('chatInput');
+      var quickQuestions = Array.prototype.slice.call(document.querySelectorAll('.chat-quick button'));
+      var answers = {
+        precios: 'Tenemos tres paquetes de lanzamiento: Express por $99, Negocio Pro por $199 y Sitio Completo por $349. Puedes usar el cotizador de esta página para agregar extras.',
+        pago: 'Para comenzar, envía el 50% por Zelle al 240-659-0154. Deja la nota completamente vacía: sin memo y sin concepto. El saldo se paga al aprobar el diseño, antes de recibir los archivos finales. Nunca te pediremos claves bancarias.',
+        hosting: 'El dominio y el hosting son del cliente y se pagan directamente al proveedor. Si agregas la asistencia de $49, configuramos la publicación y conectamos el dominio en tu propia cuenta.',
+        tiempo: 'El tiempo depende del paquete y empieza cuando recibimos el contenido y el depósito. Antes de pagar te confirmamos por escrito la fecha estimada para tu proyecto.',
+        cambios: 'Express incluye 1 ronda de cambios, Pro incluye 2 y Completo incluye 3. Los cambios adicionales o futuros se cotizan desde $25.',
+        contenido: 'Para comenzar necesitamos logo, textos, fotos, lista de servicios y datos de contacto. Si todavía no tienes todo, te diremos qué falta antes de iniciar.'
+      };
+
+      function openChat() {
+        chatPanel.classList.add('is-open');
+        chatPanel.setAttribute('aria-hidden', 'false');
+        chatLauncher.setAttribute('aria-expanded', 'true');
+        window.setTimeout(function () { chatInput.focus(); }, 50);
+      }
+
+      function closeChat() {
+        chatPanel.classList.remove('is-open');
+        chatPanel.setAttribute('aria-hidden', 'true');
+        chatLauncher.setAttribute('aria-expanded', 'false');
+        chatLauncher.focus();
+      }
+
+      function addChatMessage(text, who) {
+        var message = document.createElement('p');
+        message.className = 'chat-message ' + who;
+        message.textContent = text;
+        chatLog.appendChild(message);
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+
+      function answerFor(text) {
+        var value = text.toLowerCase();
+        if (/precio|cu[aá]nto|costo|paquete/.test(value)) { return answers.precios; }
+        if (/pago|pagar|zelle|dep[oó]sito|cuenta/.test(value)) { return answers.pago; }
+        if (/hosting|dominio|\.com|publicar|subir/.test(value)) { return answers.hosting; }
+        if (/tiempo|tarda|entrega|fecha|d[ií]as/.test(value)) { return answers.tiempo; }
+        if (/cambio|editar|modificar|revisi[oó]n/.test(value)) { return answers.cambios; }
+        if (/logo|foto|texto|contenido|necesit/.test(value)) { return answers.contenido; }
+        return '';
+      }
+
+      function addWhatsAppFallback(question) {
+        var fallback = document.createElement('div');
+        fallback.className = 'chat-fallback';
+
+        var message = document.createElement('p');
+        message.textContent = 'No tengo esa respuesta, pero puedes preguntarle directamente a Omar por WhatsApp. Tu pregunta ya estará escrita.';
+
+        var link = document.createElement('a');
+        link.className = 'whatsapp-btn';
+        link.href = 'https://wa.me/12406590154?text=' + encodeURIComponent('Hola, tengo una pregunta sobre TuPáginaYa: ' + question);
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Preguntar por WhatsApp · 240-659-0154';
+
+        fallback.appendChild(message);
+        fallback.appendChild(link);
+        chatLog.appendChild(fallback);
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+
+      chatLauncher.addEventListener('click', function () {
+        if (chatPanel.classList.contains('is-open')) { closeChat(); } else { openChat(); }
+      });
+      chatClose.addEventListener('click', closeChat);
+      quickQuestions.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-question');
+          addChatMessage(btn.textContent, 'user');
+          addChatMessage(answers[key], 'bot');
+        });
+      });
+      chatForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var question = chatInput.value.trim();
+        if (!question) { return; }
+        addChatMessage(question, 'user');
+        var answer = answerFor(question);
+        if (answer) {
+          addChatMessage(answer, 'bot');
+        } else {
+          addWhatsAppFallback(question);
+        }
+        chatInput.value = '';
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && chatPanel.classList.contains('is-open')) { closeChat(); }
+      });
+    }());
+  </script>
+</body>
+</html>
